@@ -1,4 +1,4 @@
-const CACHE_NAME = "lilish-v7";
+const CACHE_NAME = "lilish-v6";
 
 const FILES_TO_CACHE = [
   "./index.html",
