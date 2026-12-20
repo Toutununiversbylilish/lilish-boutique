@@ -3,7 +3,7 @@
   "name": "Tout un univers by Lilish",
   "short_name": "Lilish",
   "description": "La boutique Tout un univers by Lilish",
-  "start_url": "./index.html",
+  "start_url": "./connexion.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

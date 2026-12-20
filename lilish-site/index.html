@@ -14,6 +14,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Great+Vibes&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
+  <style>html.auth-pending body { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add("auth-pending");</script>
 </head>
 <body>
   <div class="topbar">Livraison possible · Commande rapide sur WhatsApp</div>
@@ -174,17 +176,31 @@
     </defs>
   </svg>
 
-  <!-- Ordre important : products.js (tes données) puis main.js (le fonctionnement) -->
-  <script type="module" src="js/main.js"></script>
-  <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .then(() => console.log("Application Lilish activée !"))
-      .catch(error => console.error("Erreur PWA :", error));
-  });
-}
-</script>
+  <script type="module">
+    import { auth } from "./firebase.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
 
+    onAuthStateChanged(auth, user => {
+      if (!user) {
+        window.location.replace("./connexion.html");
+        return;
+      }
+
+      document.documentElement.classList.remove("auth-pending");
+      import("./js/main.js").catch(error => {
+        console.error("Impossible de charger la boutique :", error);
+      });
+    }, error => {
+      console.error("Impossible de vérifier la connexion :", error);
+      window.location.replace("./connexion.html");
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+          .catch(error => console.error("Erreur PWA :", error));
+      });
+    }
+  </script>
 </body>
 </html>
