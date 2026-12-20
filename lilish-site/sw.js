@@ -1,4 +1,4 @@
-const CACHE_NAME = "lilish-v4";
+const CACHE_NAME = "lilish-v5";
 
 const FILES_TO_CACHE = [
   "./index.html",
@@ -9,8 +9,9 @@ const FILES_TO_CACHE = [
   "./js/main.js",
   "./js/products.js",
   "./images/logo.webp",
-  "./images/icon-192.png.jpg",
-  "./images/icon-512.png.jpg"
+  "./images/icon-192.png",
+  "./images/icon-512.png",
+  "./images/apple-touch-icon.png"
 ];
 
 self.addEventListener("install", event => {

@@ -5,7 +5,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#174D39">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Lilish">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
   <title>Connexion - Tout un univers by Lilish</title>
   <style>
     * { box-sizing: border-box; }
@@ -87,6 +91,26 @@
       text-decoration: none;
     }
 
+    .install-app {
+      background: #b8934a;
+      font-weight: 700;
+    }
+
+    .install-help {
+      margin-top: 18px;
+      color: #53645a;
+      font-size: 14px;
+    }
+
+    .install-help summary {
+      color: #174d39;
+      cursor: pointer;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .install-help p { margin-top: 10px; }
+
     [hidden] { display: none; }
   </style>
 </head>
@@ -116,6 +140,12 @@
     </form>
 
     <p id="message" role="status"></p>
+    <button class="install-app" id="installApp" type="button" hidden>Installer l’application</button>
+    <details class="install-help">
+      <summary>Comment installer l’application ?</summary>
+      <p><strong>Android :</strong> utilise « Installer l’application » ou choisis « Installer » dans le menu du navigateur.</p>
+      <p><strong>iPhone :</strong> ouvre cette page dans Safari, touche « Partager », puis « Sur l’écran d’accueil » et « Ajouter ».</p>
+    </details>
   </main>
 
   <script type="module">
@@ -194,6 +224,42 @@ await setDoc(doc(db, "clients", result.user.uid), {
       } catch (error) {
         message.textContent = "Erreur : " + error.message;
       }
+    });
+
+  </script>
+  <script>
+    let installPrompt = null;
+    const installButton = document.getElementById("installApp");
+    const installMessage = document.getElementById("message");
+
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      installPrompt = event;
+      installButton.hidden = false;
+    });
+
+    installButton.addEventListener("click", async () => {
+      if (!installPrompt) return;
+
+      try {
+        await installPrompt.prompt();
+        const choice = await installPrompt.userChoice;
+        installMessage.textContent = choice.outcome === "accepted"
+          ? "Installation lancée."
+          : "Installation annulée.";
+      } catch (error) {
+        console.error("Erreur pendant l'installation :", error);
+        installMessage.textContent = "L’installation n’est pas disponible dans ce navigateur.";
+      } finally {
+        installPrompt = null;
+        installButton.hidden = true;
+      }
+    });
+
+    window.addEventListener("appinstalled", () => {
+      installPrompt = null;
+      installButton.hidden = true;
+      installMessage.textContent = "Application installée.";
     });
   </script>
   <script>
