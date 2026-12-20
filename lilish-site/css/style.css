@@ -136,7 +136,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 }
 .nav a:hover { color: var(--green); }
 .brand img  { width: 48px; height: 48px; object-fit: contain; flex: none; }
-.brand__name      { display: flex; flex-direction: column; line-height: 1.05; }
+.brand__name      { display: block; max-width: 32ch; overflow-wrap: anywhere; font-size: .95rem; line-height: 1.2; }
 .brand__name span { font-family: var(--font-script); font-size: 1.5rem; font-weight: 400; color: var(--gold); }
 
 .nav a {
@@ -192,8 +192,8 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
   background: var(--gold);
 }
 .hero h1 {
-  max-width: 10ch;
-  font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+  max-width: 16ch;
+  font-size: clamp(2rem, 4vw, 3.2rem);
   font-weight: 800;
   letter-spacing: -.045em;
   line-height: .98;
@@ -480,7 +480,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
   .hero .wrap { gap: 0; padding-top: 22px; padding-bottom: 48px; }
   .hero__art    { order: -1; min-height: 250px; height: 250px; }
   .hero__logo { width: min(300px, 88%); }
-  .hero h1 { max-width: 12ch; font-size: clamp(2.8rem, 12vw, 4.2rem); }
+  .hero h1 { max-width: 16ch; font-size: clamp(1.7rem, 8vw, 2.6rem); }
   .perks .wrap  { grid-template-columns: 1fr; gap: 4px; }
   .perks .wrap > div + div { border-left: 0; }
   .nav a:not(.nav__cta) { display: none; }
