@@ -1,4 +1,4 @@
-const CACHE_NAME = "lilish-v5";
+const CACHE_NAME = "lilish-v6";
 
 const FILES_TO_CACHE = [
   "./index.html",
@@ -15,9 +15,16 @@ const FILES_TO_CACHE = [
 ];
 
 self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(FILES_TO_CACHE))
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await Promise.all(FILES_TO_CACHE.map(async file => {
+      const response = await fetch(new Request(file, { cache: "reload" }));
+      if (!response.ok) {
+        throw new Error("Impossible de mettre en cache " + file);
+      }
+      await cache.put(file, response);
+    }));
+  })());
   self.skipWaiting();
 });
 
