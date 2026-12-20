@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commandes | Lilish</title>
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px;
+      background: #f7f8f5;
+      color: #24372d;
+      font-family: Arial, sans-serif;
+    }
+    .container { max-width: 1100px; margin: auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 28px;
+    }
+    h1 { margin: 0; font-size: 28px; }
+    .subtitle { color: #78847c; margin-top: 7px; }
+    .back {
+      color: white;
+      background: #174d39;
+      padding: 11px 17px;
+      border-radius: 9px;
+      text-decoration: none;
+    }
+    .orders {
+      display: grid;
+      gap: 15px;
+    }
+    .order {
+      background: white;
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid #e9eee9;
+    }
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .order p { color: #657269; }
+    select {
+      padding: 10px;
+      border: 1px solid #dce4dc;
+      border-radius: 8px;
+      background: white;
+    }
+    .empty {
+      background: white;
+      padding: 35px;
+      text-align: center;
+      border-radius: 14px;
+      color: #78847c;
+    }
+    @media(max-width:600px) {
+      body { padding: 16px; }
+      h1 { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div>
+        <h1>Gestion des commandes</h1>
+        <p class="subtitle">Suivez les commandes de votre boutique.</p>
+      </div>
+      <a class="back" href="./dashboard.html">Retour</a>
+    </header>
+
+    <section id="orders" class="orders">
+      Chargement des commandes...
+    </section>
+  </main>
+
+  <script type="module" src="./commandes.js"></script>
+</body>
+</html>

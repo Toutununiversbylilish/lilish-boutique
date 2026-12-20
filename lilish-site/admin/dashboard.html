@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration | Tout un univers by Lilish</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f6f1;
+      color: #26372e;
+    }
+
+    .layout { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      width: 250px;
+      flex-shrink: 0;
+      background: #174d39;
+      color: white;
+      padding: 30px 20px;
+    }
+
+    .brand {
+      font-family: Georgia, serif;
+      font-size: 22px;
+      line-height: 1.4;
+      margin-bottom: 45px;
+    }
+
+    .brand small {
+      display: block;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: #d5dfd5;
+      margin-top: 5px;
+    }
+
+    .menu-label {
+      color: #aebfb2;
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    .menu a {
+      display: block;
+      padding: 14px;
+      margin: 5px 0;
+      border-radius: 8px;
+      color: #e8eee9;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .menu a.active, .menu a:hover {
+      background: #ffffff1c;
+      color: white;
+    }
+
+    .sidebar-note {
+      margin-top: 55px;
+      padding: 15px;
+      border-top: 1px solid #ffffff30;
+      color: #cbd8ce;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 35px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 35px;
+    }
+
+    .topbar h1 {
+      font-family: Georgia, serif;
+      font-size: 28px;
+      font-weight: normal;
+      color: #174d39;
+    }
+
+    .admin-tag {
+      background: white;
+      border: 1px solid #e8e7df;
+      border-radius: 30px;
+      padding: 10px 15px;
+      font-size: 12px;
+    }
+
+    .welcome {
+      background: #174d39;
+      color: white;
+      padding: 32px;
+      border-radius: 13px;
+      margin-bottom: 32px;
+    }
+
+    .welcome small {
+      color: #c9d8cd;
+      letter-spacing: 2px;
+      font-size: 10px;
+    }
+
+    .welcome h2 {
+      font-family: Georgia, serif;
+      font-size: 27px;
+      font-weight: normal;
+      margin: 13px 0 9px;
+    }
+
+    .welcome p {
+      color: #e0e9e2;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 17px;
+    }
+
+    .section-heading h2 {
+      font-family: Georgia, serif;
+      font-size: 21px;
+      font-weight: normal;
+    }
+
+    .section-heading span {
+      color: #89958d;
+      font-size: 12px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 35px;
+    }
+
+    .card {
+      background: white;
+      padding: 23px;
+      border: 1px solid #eae9e2;
+      border-radius: 11px;
+    }
+
+    .card .number {
+      color: #b49b70;
+      font-family: Georgia, serif;
+      font-size: 23px;
+      margin-bottom: 17px;
+    }
+
+    .card h3 {
+      color: #174d39;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: #89928c;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .activity {
+      background: white;
+      border: 1px solid #eae9e2;
+      border-radius: 11px;
+      padding: 24px;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 30px 10px;
+      color: #89928c;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .empty strong {
+      display: block;
+      color: #174d39;
+      font-family: Georgia, serif;
+      font-size: 18px;
+      font-weight: normal;
+      margin-bottom: 7px;
+    }
+
+    footer {
+      margin-top: 35px;
+      text-align: center;
+      color: #9aa39c;
+      font-size: 11px;
+    }
+
+    @media (max-width: 850px) {
+      .layout { display: block; }
+      .sidebar { width: 100%; padding: 20px; }
+      .brand { margin-bottom: 20px; }
+      .menu-label, .sidebar-note { display: none; }
+      .menu {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+      }
+      .menu a {
+        white-space: nowrap;
+        padding: 11px;
+        font-size: 12px;
+      }
+      .main { padding: 22px 16px; }
+      .cards { grid-template-columns: 1fr; }
+      .topbar h1 { font-size: 23px; }
+      .welcome { padding: 25px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="brand">
+        Tout un univers
+        <small>BY LILISH</small>
+      </div>
+
+      <div class="menu-label">ESPACE DE GESTION</div>
+
+      <nav class="menu">
+        <a href="#" class="active">Accueil</a>
+        <a href="#produits">Produits</a>
+        <a href="#commandes">Commandes</a>
+        <a href="#stocks">Stocks</a>
+      </nav>
+
+      <div class="sidebar-note">
+        Votre boutique, votre univers.<br>
+        Administration Lilish
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
+        <h1>Vue d'ensemble</h1>
+        <div class="admin-tag">Espace administrateur</div>
+      </header>
+
+      <section class="welcome">
+        <small>BIENVENUE CHEZ LILISH</small>
+        <h2>Votre boutique en un seul endroit.</h2>
+        <p>
+          Gérez vos articles, suivez vos commandes et
+          gardez un œil sur votre boutique.
+        </p>
+      </section>
+
+      <div class="section-heading">
+        <h2>Gestion de la boutique</h2>
+        <span>Votre espace de travail</span>
+      </div>
+
+      <section class="cards">
+        <a class="card" id="produits" href="./produits.html" style="text-decoration:none; color:inherit; display:block;">
+          <div class="number">01</div>
+          <h3>Produits</h3>
+          <p>Ajouter, modifier et présenter les articles de la boutique.</p>
+        </a>
+
+        <a class="card" id="commandes" href="./commandes.html" style="text-decoration:none; color:inherit; display:block;">
+          <div class="number">02</div>
+          <h3>Commandes</h3>
+          <p>Retrouver et suivre les commandes de vos clients.</p>
+        </a>
+
+        <a class="card" id="stocks" href="./stocks.html" style="text-decoration:none; color:inherit; display:block;">
+          <div class="number">03</div>
+          <h3>Stocks</h3>
+          <p>Contrôler les quantités et les disponibilités.</p>
+        </a>
+      </section>
+
+      <div class="section-heading">
+        <h2>Activité récente</h2>
+        <span>Dernières opérations</span>
+      </div>
+
+      <section class="activity">
+        <div class="empty">
+          <strong>Bienvenue dans votre espace</strong>
+          Les commandes et les activités apparaîtront ici
+          lorsque leur gestion sera connectée.
+        </div>
+      </section>
+
+      <footer>
+        © 2026 Tout un univers by Lilish
+      </footer>
+
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des produits - Lilish</title>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 25px;
+      background: #f7f6f1;
+      color: #26372e;
+      font-family: Arial, sans-serif;
+    }
+    .container { max-width: 950px; margin: auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+    h1, h2 { color: #174d39; }
+    h1 { font-family: Georgia, serif; font-weight: normal; }
+    .back {
+      color: #174d39;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .panel {
+      background: white;
+      border: 1px solid #eae9e2;
+      border-radius: 13px;
+      padding: 25px;
+      margin-bottom: 22px;
+    }
+    h2 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      margin: 0 0 20px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+    .field { margin-bottom: 15px; }
+    .field.full { grid-column: 1 / -1; }
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 7px;
+      color: #53645a;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #dedfd8;
+      border-radius: 8px;
+      font: inherit;
+      background: white;
+    }
+    textarea { min-height: 85px; resize: vertical; }
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 13px 18px;
+      background: #174d39;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover { background: #23694d; }
+    .product {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border-top: 1px solid #eee;
+      padding: 16px 0;
+    }
+    .product img {
+      width: 65px;
+      height: 65px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #f1f1ec;
+    }
+    .product-info { flex: 1; min-width: 0; }
+    .product-info strong { color: #174d39; }
+    .product-info p {
+      color: #77847b;
+      font-size: 13px;
+      margin: 6px 0;
+    }
+    .delete {
+      background: #f5e9e6;
+      color: #9a4135;
+      padding: 10px 12px;
+    }
+    .delete:hover { background: #efd9d4; }
+    #message { font-size: 13px; margin-top: 12px; }
+    .muted { color: #849087; font-size: 13px; }
+    @media (max-width: 600px) {
+      body { padding: 17px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .product { flex-wrap: wrap; }
+      .product-info { min-width: 150px; }
+      header { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <header>
+      <div>
+        <h1>Gestion des produits</h1>
+        <p class="muted">Tout un univers by Lilish</p>
+      </div>
+      <a class="back" href="./dashboard.html">← Tableau de bord</a>
+    </header>
+
+    <section class="panel">
+      <h2>Ajouter un produit</h2>
+
+      <form id="productForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="nom">Nom du produit</label>
+            <input id="nom" required maxlength="100">
+          </div>
+
+          <div class="field">
+            <label for="prix">Prix (FCFA)</label>
+            <input id="prix" type="number" min="0" step="1" required>
+          </div>
+
+          <div class="field">
+            <label for="stock">Quantité en stock</label>
+            <input id="stock" type="number" min="0" step="1" required>
+          </div>
+
+          <div class="field">
+            <label for="imageFile">Photo du produit</label>
+<input type="file" id="imageFile" accept="image/*" required>
+
+<img id="imagePreview" alt="Aperçu de la photo"
+     style="display:none; width:150px; height:150px; object-fit:cover; border-radius:12px;">
+          </div>
+
+          <div class="field full">
+            <label for="description">Description</label>
+            <textarea id="description" maxlength="500"></textarea>
+          </div>
+        </div>
+
+        <button type="submit">Enregistrer le produit</button>
+        <p id="message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Mes produits</h2>
+      <div id="productList">
+        <p class="muted">Chargement des produits...</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./produits-page.js"></script>
+</body>
+</html>

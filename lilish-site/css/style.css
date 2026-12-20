@@ -1,0 +1,522 @@
+/* =====================================================================
+   TOUT UN UNIVERS BY LILISH — FEUILLE DE STYLE
+   Plan :
+     1. Couleurs et polices      6. Boutique (articles)
+     2. Base                     7. À propos / Contact / Pied de page
+     3. Boutons                  8. Bouton WhatsApp flottant
+     4. En-tête                  9. Animations
+     5. Page d'accueil (hero)   10. Écrans de téléphone
+   ===================================================================== */
+
+
+/* ---------- 1. COULEURS ET POLICES ---------- */
+:root {
+  /* Verts */
+  --green-darkest: #1d2f23;
+  --green-dark:    #2f4a38;
+  --green-mid:     #47694f;
+  --green:         #5e8a64;
+
+  /* Doré (comme « by Lilish » sur le logo) */
+  --gold: #b8934a;
+
+  /* Fonds clairs */
+  --cream: #fbfaf5;
+  --mist:  #eef3ea;
+  --sand:  #f6efdc;
+  --sage:  #e4eee6;
+  --ivory: #f3f1e8;
+
+  /* Textes et traits */
+  --ink:        #1f2a22;
+  --muted:      #66756b;
+  --line:       #e3e8dc;
+  --on-dark:    #dfeadf;
+  --on-darkest: #b9cbbd;
+
+  --whatsapp: #25d366;
+
+  /* Polices */
+  --font-title:  "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+  --font-body:   "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-script: "Great Vibes", cursive;
+}
+
+
+/* ---------- 2. BASE ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+h1, h2, h3 { font-family: var(--font-title); line-height: 1.1; }
+
+h2 {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  font-weight: 800;
+  color: var(--green-dark);
+}
+
+a:focus-visible,
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+.section { padding: clamp(64px, 9vw, 104px) 0; }
+
+.section-intro { color: var(--muted); margin: 12px 0 28px; }
+
+
+/* ---------- 3. BOUTONS ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--green-dark);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(47, 74, 56, .25); }
+
+.btn--ghost    { background: transparent; border: 2px solid var(--green-dark); color: var(--green-dark); }
+.btn--whatsapp { background: var(--whatsapp); }
+.btn--small    { justify-content: center; padding: 11px 16px; font-size: .92rem; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+
+/* ---------- 4. EN-TÊTE ---------- */
+.topbar {
+  background: var(--green-dark);
+  color: #fff;
+  font-size: .85rem;
+  text-align: center;
+  padding: 8px 12px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(251, 250, 245, .95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--green-dark);
+  text-decoration: none;
+  transition: color .2s;
+}
+.nav a:hover { color: var(--green); }
+.brand img  { width: 48px; height: 48px; object-fit: contain; flex: none; }
+.brand__name      { display: flex; flex-direction: column; line-height: 1.05; }
+.brand__name span { font-family: var(--font-script); font-size: 1.5rem; font-weight: 400; color: var(--gold); }
+
+.nav a {
+  margin-left: 20px;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+.nav .nav__cta {
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font-weight: 700;
+}
+
+
+/* ---------- 5. PAGE D'ACCUEIL (HERO) ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 74% 44%, rgba(255,255,255,.82), transparent 34%),
+    linear-gradient(135deg, #edf3e9 0%, #fbfaf5 78%);
+}
+.hero .wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 20px;
+  align-items: center;
+  min-height: 560px;
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+  color: var(--green-mid);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.hero__eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: var(--gold);
+}
+.hero h1 {
+  max-width: 10ch;
+  font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: .98;
+}
+.hero h1 em {
+  display: block;
+  font-family: var(--font-script);
+  margin-top: 8px;
+  font-size: 1.22em;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--gold);
+}
+.hero__text { margin: 22px 0 30px; max-width: 34ch; font-size: 1.08rem; color: var(--muted); }
+
+/* Logo + fleurs */
+.hero__art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+}
+.hero__logo {
+  position: relative;
+  z-index: 2;
+  width: min(460px, 100%);
+  aspect-ratio: 1 / 1;
+}
+.hero__logo::before {              /* halo vert derrière le logo */
+  content: "";
+  position: absolute;
+  inset: 6%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #dbe8d6, rgba(238, 243, 234, 0) 70%);
+}
+.hero__logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+.flower {
+  position: absolute;
+  z-index: 1;
+  width: 90px;
+  opacity: .9;
+  color: var(--green);
+  transform-origin: 50% 100%;
+}
+.flower--1 { --r: -18deg; left: -4px; bottom: 0; }
+.flower--2 { --r:  22deg; right: 0;   top: -6px;    color: var(--gold); }
+.flower--3 { --r:  10deg; right: 30px; bottom: -10px; width: 60px; }
+
+/* Petites feuilles qui tombent */
+.petals { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.petals i {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: 10px;
+  height: 15px;
+  border-radius: 70% 0 70% 0;
+  background: var(--green);
+  opacity: 0;
+}
+.petals i:nth-child(even) { width: 8px; height: 12px; background: var(--gold); }
+
+/* Bandeau défilant */
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 11px 0;
+  background: var(--green-dark);
+  color: #fff;
+  font-family: var(--font-title);
+  font-weight: 600;
+}
+.marquee__track { display: inline-block; }
+.marquee__track span { display: inline-block; padding-right: .6em; }
+.marquee__track b { font-weight: 400; color: var(--gold); }
+
+/* Bandeau d'infos */
+.perks { background: var(--mist); }
+.perks .wrap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding-top: 18px;
+  padding-bottom: 18px;
+  text-align: center;
+  font-size: .95rem;
+  font-weight: 500;
+}
+.perks .wrap > div {
+  padding: 4px 12px;
+}
+.perks .wrap > div + div {
+  border-left: 1px solid rgba(47, 74, 56, .14);
+}
+
+
+/* ---------- 6. BOUTIQUE ---------- */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+
+.tab {
+  padding: 10px 18px;
+  border: 2px solid var(--green-dark);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--green-dark);
+  font-family: inherit;
+  font-size: .95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tab[aria-pressed="true"] { background: var(--green-dark); color: #fff; }
+
+.catalogue-status { min-height: 1.5em; margin: -12px 0 18px; color: var(--muted); font-size: .88rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 10px 10px 14px;
+  border: 1px solid rgba(47, 74, 56, .08);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(32, 54, 39, .045);
+  transition: transform .25s, box-shadow .25s;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(32, 54, 39, .10); }
+.card h3 { margin: 14px 5px 3px; font-size: 1.08rem; }
+.card .btn { margin-top: auto; }
+.card__description { margin: 3px 5px 8px; color: var(--muted); font-size: .88rem; }
+.card__price, .product-stock { margin-left: 5px; margin-right: 5px; }
+.card .btn { margin-left: 4px; margin-right: 4px; }
+
+.card__photo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 17px;
+  transition: transform .35s;
+}
+.card__photo img { width: 100%; height: 100%; object-fit: cover; }
+.card__photo svg { width: 62%; }
+.card:hover .card__photo     { transform: translateY(-6px); }
+.card:hover .card__photo svg { animation: wiggle .6s; }
+
+.card__tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--green-dark);
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.card__price { margin-bottom: 10px; color: var(--green); font-weight: 700; }
+
+/* Couleurs de fond des articles (choisies dans products.js) */
+.tone-mist  { background: var(--mist); }
+.tone-sand  { background: var(--sand); }
+.tone-sage  { background: var(--sage); }
+.tone-ivory { background: var(--ivory); }
+
+
+/* ---------- 7. À PROPOS / CONTACT / PIED DE PAGE ---------- */
+.about { background: var(--green-dark); color: #fff; }
+.about .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 8vw, 100px); align-items: center; }
+.about h2 { color: #fff; }
+.about p  { margin-top: 14px; color: var(--on-dark); }
+
+.about__visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 48% 48% 24px 24px;
+  background: radial-gradient(circle at 50% 40%, #527558, #365640 72%);
+}
+.about__visual svg { width: 38%; color: #d7bc7a; }
+
+.contact { text-align: center; }
+.contact .actions { justify-content: center; }
+.contact__phone {
+  display: block;
+  margin: 14px 0 22px;
+  font-family: var(--font-title);
+  font-size: clamp(1.8rem, 7vw, 3rem);
+  font-weight: 800;
+  color: var(--green-dark);
+  text-decoration: none;
+}
+
+.site-footer {
+  padding: 26px 16px;
+  background: var(--green-darkest);
+  color: var(--on-darkest);
+  font-size: .9rem;
+  text-align: center;
+}
+
+
+/* ---------- 8. BOUTON WHATSAPP FLOTTANT ---------- */
+.whatsapp-float {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--whatsapp);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .27);
+}
+.whatsapp-float svg { width: 30px; height: 30px; }
+
+
+/* ---------- 9. ANIMATIONS ---------- */
+@keyframes rise   { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes wipe   { from { clip-path: inset(-30% 100% -30% -10%); } to { clip-path: inset(-30% -10% -30% -10%); } }
+@keyframes hover  { 50% { transform: translateY(-12px); } }
+@keyframes sway   { from { transform: rotate(calc(var(--r) - 7deg)); } to { transform: rotate(calc(var(--r) + 7deg)); } }
+@keyframes fall   {
+  0%   { transform: translateY(-20px) rotate(0); opacity: 0; }
+  10%  { opacity: .85; }
+  100% { transform: translateY(460px) translateX(50px) rotate(380deg); opacity: 0; }
+}
+@keyframes scroll { to { transform: translateX(-50%); } }
+@keyframes ring   { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .5); } 100% { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); } }
+@keyframes wiggle { 25% { transform: rotate(-6deg) scale(1.05); } 75% { transform: rotate(6deg) scale(1.05); } }
+
+/* Entrée de la page d'accueil */
+.hero h1          { animation: rise .9s .1s both; }
+.hero h1 em       { animation: wipe 1.8s .7s both cubic-bezier(.6, .1, .3, 1); }
+.hero__text       { animation: rise .9s .4s both; }
+.hero .actions    { animation: rise .9s .6s both; }
+
+/* Mouvements continus */
+.hero__logo       { animation: hover 6s ease-in-out infinite; }
+.flower           { animation: sway 5s ease-in-out infinite alternate; }
+.flower--2        { animation-delay: -2s; }
+.flower--3        { animation-delay: -3.5s; }
+.petals i         { animation: fall var(--t, 10s) linear var(--d, 0s) infinite; }
+.marquee__track   { animation: scroll 26s linear infinite; }
+.whatsapp-float   { animation: ring 2.2s infinite; }
+
+/* Apparition au défilement (activée par main.js) */
+.reveal    { opacity: 0; transform: translateY(26px); transition: opacity .7s, transform .7s; }
+.reveal.in { opacity: 1; transform: none; }
+
+
+/* ---------- 10. ÉCRANS DE TÉLÉPHONE ---------- */
+@media (max-width: 720px) {
+  .hero .wrap,
+  .about .wrap { grid-template-columns: 1fr; }
+
+  .hero .wrap { gap: 0; padding-top: 22px; padding-bottom: 48px; }
+  .hero__art    { order: -1; min-height: 250px; height: 250px; }
+  .hero__logo { width: min(300px, 88%); }
+  .hero h1 { max-width: 12ch; font-size: clamp(2.8rem, 12vw, 4.2rem); }
+  .perks .wrap  { grid-template-columns: 1fr; gap: 4px; }
+  .perks .wrap > div + div { border-left: 0; }
+  .nav a:not(.nav__cta) { display: none; }
+  .brand        { font-size: .95rem; }
+  .grid         { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card { padding: 7px 7px 11px; border-radius: 18px; }
+  .card__photo { border-radius: 13px; }
+  .card h3 { font-size: .96rem; }
+  .card .btn { padding: 10px 8px; font-size: .84rem; }
+  .about__visual { max-height: 300px; }
+}
+
+@media (max-width: 380px) {
+  .wrap { padding-right: 16px; padding-left: 16px; }
+  .grid { grid-template-columns: 1fr; }
+  .card__photo { aspect-ratio: 5 / 4; }
+}
+
+/* Personnes qui préfèrent moins de mouvement */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *    { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  .petals { display: none; }
+}
+/* Disponibilité des produits Lilish */
+
+.product-stock {
+  display: inline-block;
+  margin: 8px 0 12px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.product-stock.available {
+  color: #176b3a;
+  background: #e5f5e9;
+}
+
+.product-stock.low {
+  color: #9a6500;
+  background: #fff3d6;
+}
+
+.product-stock.out {
+  color: #b42318;
+  background: #fde8e7;
+}
+.product-stock.unknown {
+  color: #53645a;
+  background: #f0f2ed;
+}
+.card .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }

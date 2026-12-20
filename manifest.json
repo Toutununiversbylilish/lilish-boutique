@@ -1,0 +1,12 @@
+
+{
+  "name": "Tout un univers by Lilish",
+  "short_name": "Lilish",
+  "description": "La boutique Tout un univers by Lilish",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8F7F1",
+  "theme_color": "#174D39"
+}
