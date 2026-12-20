@@ -1,7 +1,9 @@
-const CACHE_NAME = "lilish-v2";
+const CACHE_NAME = "lilish-v3";
 
 const FILES_TO_CACHE = [
   "./index.html",
+  "./connexion.html",
+  "./admin/index.html",
   "./manifest.json",
   "./css/style.css",
   "./js/main.js",

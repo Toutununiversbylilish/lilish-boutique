@@ -396,11 +396,27 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 }
 
 .site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 28px;
   padding: 26px 16px;
   background: var(--green-darkest);
   color: var(--on-darkest);
   font-size: .9rem;
   text-align: center;
+}
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 22px;
+}
+.site-footer__links a {
+  color: #fff;
+  font-weight: 700;
+  text-underline-offset: 4px;
 }
 
 

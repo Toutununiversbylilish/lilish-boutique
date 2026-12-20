@@ -108,18 +108,19 @@
 
     <p id="message" role="status"></p>
 
-    <a class="admin" href="admin/login.html">Connexion administrateur</a>
+    <a class="admin" href="./admin/index.html">Connexion administrateur</a>
   </main>
 
   <script type="module">
-    import { auth } from "./firebase.js";
+    import { auth, db } from "./firebase.js";
     import {
-  doc,
-  setDoc,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+      doc,
+      setDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
     import {
       createUserWithEmailAndPassword,
+      onAuthStateChanged,
       signInWithEmailAndPassword,
       updateProfile
     } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
@@ -127,13 +128,12 @@
     const registerForm = document.getElementById("registerForm");
     const loginForm = document.getElementById("loginForm");
     const message = document.getElementById("message");
-    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
 
-onAuthStateChanged(auth, (user) => {
-  if (user) {
-    window.location.replace("index.html");
-  }
-});
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        window.location.replace("./index.html");
+      }
+    });
 
     document.getElementById("showLogin").onclick = () => {
       registerForm.hidden = true;
@@ -168,7 +168,7 @@ await setDoc(doc(db, "clients", result.user.uid), {
 });
 
         message.textContent = "Compte créé avec succès !";
-        window.location.href = "index.html";
+        window.location.href = "./index.html";
       } catch (error) {
         message.textContent = "Erreur : " + error.message;
       }
@@ -183,7 +183,7 @@ await setDoc(doc(db, "clients", result.user.uid), {
         const password = document.getElementById("loginPassword").value;
 
         await signInWithEmailAndPassword(auth, email, password);
-        window.location.href = "index.html";
+        window.location.href = "./index.html";
       } catch (error) {
         message.textContent = "Erreur : " + error.message;
       }
