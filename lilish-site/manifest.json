@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Tout un univers by Lilish",
-  "short_name": "Lilish",
-  "description": "La boutique Tout un univers by Lilish",
+  "name": "Lilish Boutique",
+  "short_name": "Lilish Boutique",
+  "description": "Boutique Lilish",
   "start_url": "./connexion.html",
   "scope": "./",
   "display": "standalone",
